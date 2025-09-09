@@ -67,7 +67,7 @@ const TargetPage = () => {
 
             try {
                 const res = await fetch(
-                    `http://localhost:8080/user/isValidateToken?user_id=${user_id}&queueType=reserve&token=${token}`
+                    `http://localhost:8080/queue/isValidateToken?user_id=${user_id}&queueType=reserve&token=${token}`
                 )
 
                 if (!res.ok) {
@@ -95,7 +95,7 @@ const TargetPage = () => {
     const removeAllowUser = async (remove_user_id) => {
 
         try {
-            const res = await fetch(`http://localhost:8080/user/cancel?user_id=${remove_user_id}&queueType=reserve&queueCategory=allow`, {
+            const res = await fetch(`http://localhost:8080/queue/cancel?user_id=${remove_user_id}&queueType=reserve&queueCategory=allow`, {
                 method: 'DELETE',
             });
 

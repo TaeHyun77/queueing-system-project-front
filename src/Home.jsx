@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import clock from './clock.png';
 import './Home.css';
 
 const serverURL = 'http://localhost:8080';
@@ -23,11 +22,9 @@ const Home = () => {
     const registerUser = async () => {
         const confirm = window.confirm("대기열에서 참여하시겠습니까 ?");
         if (!confirm) return;
-
-        const enterTimestamp = Date.now();
         
         try {
-            const res = await fetch(`${serverURL}/user/enter?user_id=${userId}&queueType=reserve&enterTimestamp=${enterTimestamp}`, {
+            const res = await fetch(`${serverURL}/queue/register/reserve/${userId}`, {
                 method: 'POST',
             });
 
@@ -47,7 +44,7 @@ const Home = () => {
         if (!confirm) return;
 
         try {
-            const res = await fetch(`${serverURL}/user/cancel?user_id=${userId}&queueType=reserve&queueCategory=wait`, {
+            const res = await fetch(`${serverURL}/queue/cancel?user_id=${userId}&queueType=reserve&queueCategory=wait`, {
                 method: 'DELETE',
             });
 
@@ -115,7 +112,7 @@ const Home = () => {
                     console.log("예약 페이지 이동")
 
                     // 쿠키 생성해서 타겟 페이지로 이동
-                    fetch(`${serverURL}/user/createCookie?queueType=reserve&user_id=${userId}`, {
+                    fetch(`${serverURL}/queue/createCookie?queueType=reserve&user_id=${userId}`, {
                         method: 'GET',
                         credentials: 'include'
                     })
@@ -146,7 +143,7 @@ const Home = () => {
 
         const handleBeforeUnload = () => {
             navigator.sendBeacon(
-                `${serverURL}/user/reEnter?user_id=${userId}&queueType=reserve`
+                `${serverURL}/queue/reEnter?user_id=${userId}&queueType=reserve`
             );
             console.log("새로고침으로 인한 대기열 후순위 재배치");
         };
@@ -160,9 +157,6 @@ const Home = () => {
     if (isWaiting) {
         return (
             <div className="reservation-container">
-                <div>
-                    <img src={clock} alt="모래시계" style={{ width: '100px', height: '100px' }} />
-                </div>
                 <h2>{confirmed ? '예약이 확정되었습니다!' : '서비스 접속 대기 중입니다...'}</h2>
                 <p>{userId}님, 순서를 기다려주세요.</p>
                 <p>잠시만 기다리시면 서비스에 자동 접속됩니다.</p>
@@ -199,3 +193,5 @@ const Home = () => {
 };
 
 export default Home;
+
+// dk
